@@ -17,7 +17,7 @@ test-release:
 		trap 'exit 130' INT; \
 		trap 'exit 143' TERM; \
 		tar -xJf "out/bylaws-$${TRIPLE:?required}.tar.xz" -C "$$smoke" bylaws; \
-		version=$$(awk -F '"' '/^[[:space:]]*package static let current = "/ { print $$2 }' Sources/BylawsRunner/Project/BylawsVersion.swift); \
+		version=$$(awk -F '"' '/^[[:space:]]*package static let current = "/ { print $$2 }' "$${VERSION_FILE:?required}"); \
 		test -n "$$version"; \
 		TMPDIR="$$smoke" swift Scripts/test-release.swift "$$smoke/bylaws" "$$version"
 

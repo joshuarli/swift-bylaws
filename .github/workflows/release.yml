@@ -87,7 +87,7 @@ jobs:
           test "$(tar -tJf "out/bylaws-$TRIPLE.tar.xz")" = bylaws
 
       - name: Smoke-test the exact archive payload
-        run: make test-release
+        run: VERSION_FILE="Sources/BylawsRunner/Project/BylawsVersion.swift" make test-release
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
