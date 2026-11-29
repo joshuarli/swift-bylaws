@@ -87,13 +87,7 @@ jobs:
           test "$(tar -tJf "out/bylaws-$TRIPLE.tar.xz")" = bylaws
 
       - name: Smoke-test the exact archive payload
-        run: |
-          mkdir -p smoke
-          tar -xJf "out/bylaws-$TRIPLE.tar.xz" -C smoke
-          VERSION_FILE="Sources/BylawsRunner/Project/BylawsVersion.swift"
-          version="$(sed -n 's/.*current = "\([^"]*\)".*//p' "$VERSION_FILE")"
-          test -n "$version"
-          swift Scripts/test-release.swift "$PWD/smoke/bylaws" "$version"
+        run: make test-release
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
