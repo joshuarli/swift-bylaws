@@ -3,7 +3,7 @@ Next: 3
 
 # TODO
 
-### BYL-1 · P3 · SwiftPM fails to interrupt build tools on Swift 6.4.2
+### BYL-1 · P3 · SwiftPM 6.4 and later can orphan build tools on cancellation
 
 - **Area:** SwiftPM cancellation
 - **Where:** Tests/ProcessTests/SwiftPMCancellationProcessTests.swift
