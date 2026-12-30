@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "joshuarli/swift-bylaws",
+    "id": "BYL-1"
+  },
+  "title": "SwiftPM 6.4 and later can orphan build tools on cancellation",
+  "priority": "P3",
+  "state": "open",
+  "problem": "On macOS 27.2 with Swift 6.4.2, SwiftPM exits on SIGINT without forwarding it to a build tool in its own process group. The tool becomes an orphan. The cancellation test retains its assertion as a known issue on Swift 6.4 and later.",
+  "recommendation": "Remove the known issue when SwiftPM forwards SIGINT to the tool; the test then reports an unexpected pass and identifies when the workaround is no longer needed.",
+  "scope": [
+    "Tests/ProcessTests/SwiftPMCancellationProcessTests.swift"
+  ]
+}
